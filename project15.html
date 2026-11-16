@@ -25,7 +25,7 @@
 
         <div class="proj-desc">
             <h3>Challenge</h3>
-            <p>The challenge is to use reinforcement learning, including Q-learning and a Q-table of states and actions, to guide a robot toward a goal color while avoiding boundary colors. The assignment uses a green LEGO brick as an example goal and black LEGO bricks as example boundaries.</p>
+            <p>I used a SPIKE Prime color sensor on a motorized arm to scan colored bricks and trained it over repeated Q-learning episodes. Finding green earned +10, reaching a black boundary earned -10, and other moves earned -1; the robot used these rewards and the next sensed color to update its preferred sweep direction. During training it sometimes explored a random direction, while testing used the best direction it had learned.</p>
 
             <h3>Collaboration</h3>
             <p>This project was completed in collaboration with Khang Ngo.</p>
