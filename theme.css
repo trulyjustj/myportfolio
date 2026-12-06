@@ -9,25 +9,25 @@
 
 :root {
     /* Brand colors */
-    --color-primary: #172a4d;       /* deep navy background */
-    --color-primary-dark: #0f1e39;  /* darker navy */
-    --color-accent: #f3f4f7;        /* soft card background */
-    --color-accent-dark: #dfe8f9;   /* muted blue highlight */
+    --color-primary: #3E8EDE;
+    --color-primary-dark: #3272B2;
+    --color-accent: #292929;
+    --color-accent-dark: #3a3a3a;
 
     /* Text */
-    --color-text: #25375c;          /* main body text */
-    --color-text-muted: #495d7b;    /* secondary text */
-    --color-text-on-dark: #f6f2ff;  /* text placed over photos/dark overlays */
+    --color-text: #eeeeee;
+    --color-text-muted: #b0b0b0;
+    --color-text-on-dark: #f6f6f6;
 
     /* Backgrounds */
-    --color-bg-page: #edf1f6;       /* page background */
-    --color-bg-card: rgba(255, 255, 255, 0.18); /* translucent card */
-    --color-bg-overlay: rgba(15, 29, 56, 0.48); /* dark translucent overlay */
+    --color-bg-page: #191919;
+    --color-bg-card: #252525;
+    --color-bg-overlay: rgba(25, 25, 25, 0.72);
 
     /* Typography */
     --font-body: "Segoe UI", Arial, Helvetica, sans-serif;
 
     /* Shape */
-    --radius: 18px;
-    --container-max: 800px;
+    --radius: 10px;
+    --container-max: 1000px;
 }

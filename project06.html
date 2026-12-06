@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Project 5: Spirograph Drawing Machine</title>
+    <title>Project 06: Simple Car</title>
     <link rel="stylesheet" href="./project.css">
 </head>
 <body>
@@ -19,30 +19,126 @@
 
         <h1 class='proj-header'>Project Portfolio</h1>
 
-        <h2 class='proj-header'>Project 5: Spirograph Drawing Machine</h2>
+        <h2 class='proj-header'>Project 06: Simple Car</h2>
 
-        <div class="proj-img-container">
-            <img src="./images/spirograph angle.png" alt="Spirograph drawing machine from an angled view">
+        <div class="proj-img-container simplecar-hero">
+            <img src="./images/simplecar2.png" alt="Simple car project, front view">
         </div>
 
         <div class="proj-desc">
-            <p>The assignment was to create a geometric design using rotating motors. I went through three iterations and struggled to make a pattern. I was able to create a design after realizing that the paper base needed to rotate more slowly than the marker.</p>
+            <p>During development, the motors mounted on opposite sides were inverted and spun in opposite directions. Turning was also difficult because the two unpowered wheels added friction. I removed those wheels and used the ball cup as a freely moving third wheel, which had very little friction on carpet.</p>
+            <p>The assignment task was to program the car to:</p>
+            <ul>
+                <li>Drive forward at slow and fast speeds.</li>
+                <li>Drive backward at slow and fast speeds.</li>
+                <li>Spin clockwise and counter-clockwise.</li>
+                <li>Drive a small arc with a small radius.</li>
+                <li>Drive a big arc with a big radius.</li>
+            </ul>
         </div>
 
         <div class="proj-gallery project-gallery-large">
-            <img src="./images/spirograph angle 2.png" alt="Spirograph drawing machine from a second angled view">
-            <div class="gallery-landscape">
-                <img src="./images/spirographdrawing.png" alt="A drawing made with the Spirograph machine">
-            </div>
-            <img src="./images/spirographside.png" alt="Side view of the Spirograph drawing machine">
-            <div class="gallery-landscape">
-                <img src="./images/spirographtop.png" alt="Top view of the Spirograph drawing machine">
-            </div>
+            <img src="./images/simplecar1.png" alt="Simple car project, view 1">
+            <img src="./images/simplecar3.png" alt="Simple car project, view 3">
+            <img src="./images/simplecar4.png" alt="Simple car project, view 4">
         </div>
 
         <div class="proj-video-container">
-            <iframe src="https://www.youtube.com/embed/ZtUHCheTFb0" title="Spirograph drawing machine video" allowfullscreen></iframe>
+            <iframe src="https://www.youtube.com/embed/XfmjmUUPwUI" title="Simple Car project video" allowfullscreen></iframe>
         </div>
+
+        <div class="proj-desc">
+            <p>I filmed the car from overhead to show its path. A side view would not capture the path as clearly.</p>
+        </div>
+
+        <div class="proj-code">
+            <h3>Code:</h3>
+            <pre><code>
+# Setup: left wheel motor on port E, right wheel motor on port F.
+# The motors are mounted in opposite orientations.
+from hub import port, button
+import runloop
+import motor
+
+# Speeds are in degrees per second.
+SLOW_SPEED = 300
+FAST_SPEED = 700
+TURN_SPEED = 400
+
+# Each maneuver lasts 2 seconds, with a short pause between maneuvers.
+DURATION_MS = 2000
+PAUSE_MS = 500
+
+async def main():
+    # Wait for a press of the right hub button before starting.
+    while button.pressed(button.RIGHT) == 0:
+        await runloop.sleep_ms(10)
+
+    # Drive forward slowly.
+    motor.run(port.E, SLOW_SPEED)
+    motor.run(port.F, -SLOW_SPEED)
+    await runloop.sleep_ms(DURATION_MS)
+    motor.stop(port.E)
+    motor.stop(port.F)
+    await runloop.sleep_ms(PAUSE_MS)
+
+    # Drive forward quickly.
+    motor.run(port.E, FAST_SPEED)
+    motor.run(port.F, -FAST_SPEED)
+    await runloop.sleep_ms(DURATION_MS)
+    motor.stop(port.E)
+    motor.stop(port.F)
+    await runloop.sleep_ms(PAUSE_MS)
+
+    # Drive backward slowly.
+    motor.run(port.E, -SLOW_SPEED)
+    motor.run(port.F, SLOW_SPEED)
+    await runloop.sleep_ms(DURATION_MS)
+    motor.stop(port.E)
+    motor.stop(port.F)
+    await runloop.sleep_ms(PAUSE_MS)
+
+    # Drive backward quickly.
+    motor.run(port.E, -FAST_SPEED)
+    motor.run(port.F, FAST_SPEED)
+    await runloop.sleep_ms(DURATION_MS)
+    motor.stop(port.E)
+    motor.stop(port.F)
+    await runloop.sleep_ms(PAUSE_MS)
+
+    # Spin clockwise in place.
+    motor.run(port.E, TURN_SPEED)
+    motor.run(port.F, TURN_SPEED)
+    await runloop.sleep_ms(DURATION_MS)
+    motor.stop(port.E)
+    motor.stop(port.F)
+    await runloop.sleep_ms(PAUSE_MS)
+
+    # Spin counter-clockwise in place.
+    motor.run(port.E, -TURN_SPEED)
+    motor.run(port.F, -TURN_SPEED)
+    await runloop.sleep_ms(DURATION_MS)
+    motor.stop(port.E)
+    motor.stop(port.F)
+    await runloop.sleep_ms(PAUSE_MS)
+
+    # Drive forward in a small-radius arc.
+    motor.run(port.E, FAST_SPEED)
+    motor.run(port.F, -SLOW_SPEED)
+    await runloop.sleep_ms(DURATION_MS)
+    motor.stop(port.E)
+    motor.stop(port.F)
+    await runloop.sleep_ms(PAUSE_MS)
+
+    # Drive forward in a larger-radius arc.
+    motor.run(port.E, FAST_SPEED)
+    motor.run(port.F, -500)
+    await runloop.sleep_ms(DURATION_MS)
+    motor.stop(port.E)
+    motor.stop(port.F)
+
+runloop.run(main())
+</code></pre></div>
 
     </div>
     <!-- End Project Information -->

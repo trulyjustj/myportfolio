@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Project 7: Draw a Square</title>
+    <title>Project 8: Astronaut Tools</title>
     <link rel="stylesheet" href="./project.css">
 </head>
 <body>
@@ -19,138 +19,105 @@
 
         <h1 class='proj-header'>Project Portfolio</h1>
 
-        <h2 class='proj-header'>Project 7: Draw a Square</h2>
+        <h2 class='proj-header'>Project 8: Astronaut Tools</h2>
 
         <div class="proj-img-container">
-            <img src="./images/carwithmarker.png" alt="Robot car with a marker attached">
+            <img src="./images/astrotoolthree.png" alt="LEGO SPIKE Prime astronaut tool with twin upright arms, shown in hand">
         </div>
 
         <div class="proj-desc">
-            <p>Building off of my <strong>Project 6: Simple Car</strong>, I attached a drawing tool to the robot so it could trace a precise square on the back of a placemat or another sheet of paper. The goal was to design and program a robot that could draw a nearly perfect square while keeping the path accurately placed within the required outer boundary and outside the inner square.</p>
-            <p>The challenge was to use the Simple Car base and improve the motion control enough to create a clean, repeatable square pattern. This required careful attention to turning angles, wheel movement, and the placement of the marker so the drawing stayed in the right area. To keep the marker from dragging during turns, I used a motor to lift it up.</p>
+            <p>The mission is to design a one-handed LEGO Education SPIKE Prime tool that helps an astronaut move nuts from one bolt to another during a spacewalk. The tool must unscrew a nut, keep hold of it while it is off the bolt, and screw it onto a second bolt.</p>
+            <p>The design must account for the limits of working outside a spacecraft: astronauts wear bulky, stiff gloves, have limited dexterity, and need to keep one hand on the spacecraft. The tool must stay in the user's hand or be tethered, work in either hand, and make the task reasonably quick.</p>
         </div>
 
-        <div class="proj-img-container">
-            <img src="./images/bestsquare.png" alt="Square drawn by the robot in the TEST IT area of the placemat">
+        <div class="proj-desc">
+            <h3>Testing and Evaluation</h3>
+            <p>Testing uses a board with two bolts and two nuts. Wearing ski gloves as a stand-in for space-suit gloves, the user works with one hand. A successful run moves both nuts from one bolt to the other without dropping either nut; dropping a nut ends the run.</p>
+            <p>The tool is evaluated for use with the right hand, the left hand, and with the board upright, upside down, and on its side. In the speed challenge, students race head-to-head; the fastest successful run advances, while a dropped nut loses the round.</p>
+            <p>I was eliminated immediately because my design had a major flaw: it required extremely dexterous finger movements, which were very straining.</p>
         </div>
 
-        <p class="proj-desc">The video shows a class run first, followed by a home run of my project.</p>
+        <div class="proj-desc">
+            <h3>Design Journey</h3>
+            <p>Photos of the astronaut tool from different angles.</p>
+        </div>
 
-        <table>
-            <caption>Class Run self evaluation</caption>
-            <thead>
-                <tr>
-                    <th scope="col">Category</th>
-                    <th scope="col">Self-evaluation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <th scope="row">Performance</th>
-                    <td>Drawn square stays on placemat. Drawn square stays inside solid big square.</td>
-                </tr>
-                <tr>
-                    <th scope="row">Finished where started</th>
-                    <td>Within 4 cm.</td>
-                </tr>
-                <tr>
-                    <th scope="row">Looks like a square</th>
-                    <td>Fairly decent. All angles are about +/- 20 degrees from 90 degrees.</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="proj-gallery project-gallery-large">
+            <img src="./images/astrotoolthree.png" alt="LEGO SPIKE Prime astronaut tool with twin upright arms, shown in hand">
+            <img src="./images/astrotoolside.png" alt="Side view of the LEGO SPIKE Prime astronaut tool held in hand">
+            <img src="./images/astrotooltwo.png" alt="Angled view of the LEGO SPIKE Prime astronaut tool held in hand">
+        </div>
 
-        <div class="proj-video-container">
-            <iframe src="https://www.youtube.com/embed/TALOlFmASPU" title="Project 7: Draw a Square class run and home run" allowfullscreen></iframe>
+        <div class="proj-desc">
+            <h3>Final Tool and Program</h3>
+            <p>The program uses the color sensor to run motor A in different directions for green and magenta, while the hub buttons turn motor C by 30 degrees.</p>
         </div>
 
         <div class="proj-code">
-            <h3>Python code</h3>
-            <pre><code># Setup: left drive motor on E, right drive motor on F, marker motor on A.
+            <h3>SPIKE Prime Code</h3>
+            <pre><code># Setup: color sensor on port B, motor A for color reactions, and motor C for button turns.
 from hub import port, button
 import runloop
 import motor
-import motor_pair
+import color
+import color_sensor
 
-# Motor rotations for the driving distances.
-TWO_INCHES_DEGREES = 175
-THREE_INCHES_DEGREES = 230
-EIGHT_INCHES_DEGREES = 388
-
-# Turn amounts for the three turns.
-FIRST_TURN_DEGREES = 420
-SECOND_TURN_DEGREES = 425
-THIRD_TURN_DEGREES = 430
-
-# Motor speeds, in degrees per second.
-DRIVE_SPEED = 250
-TURN_SPEED = 180
-MARKER_SPEED = 200
-
-# Marker movement from its down position.
-MARKER_LIFT_DEGREES = 30
+# Set the speeds for the two directions.
+COUNTERCLOCKWISE_SPEED = -300
+CLOCKWISE_SPEED = 300
 
 async def main():
-    # Wait until the right hub button is pressed.
-    while button.pressed(button.RIGHT) == 0:
-        await runloop.sleep_ms(10)
+    # Keep checking the sensor and buttons while the program runs.
+    while True:
+        # Run motor A counterclockwise when the sensor sees green.
+        if color_sensor.color(port.B) == color.GREEN:
+            motor.run(port.A, COUNTERCLOCKWISE_SPEED)
 
-    # Pair the drive motors for straight movements.
-    motor_pair.pair(motor_pair.PAIR_1, port.E, port.F)
+        # Run motor A clockwise when the sensor sees pink (magenta).
+        elif color_sensor.color(port.B) == color.MAGENTA:
+            motor.run(port.A, CLOCKWISE_SPEED)
 
-    # Repeat the sequence three times, using a different angle for each turn.
-    for section in range(3):
-        # Drive forward 2 inches with the marker down.
-        await motor_pair.move_for_degrees(
-            motor_pair.PAIR_1, TWO_INCHES_DEGREES, 0,
-            velocity=DRIVE_SPEED
-        )
-
-        # Lift the marker, then move forward 3 inches.
-        await motor.run_for_degrees(
-            port.A, MARKER_LIFT_DEGREES, MARKER_SPEED
-        )
-        await motor_pair.move_for_degrees(
-            motor_pair.PAIR_1, THREE_INCHES_DEGREES, 0,
-            velocity=DRIVE_SPEED
-        )
-
-        # Choose the turn angle for this turn.
-        if section == 0:
-            turn_degrees = FIRST_TURN_DEGREES
-        elif section == 1:
-            turn_degrees = SECOND_TURN_DEGREES
+        # Stop motor A when neither color is detected.
         else:
-            turn_degrees = THIRD_TURN_DEGREES
+            motor.stop(port.A)
 
-        # Turn right using the left wheel; the right wheel stays stopped.
-        motor.stop(port.F)
-        await motor.run_for_degrees(
-            port.E, -turn_degrees, TURN_SPEED
-        )
+        # Turn motor C counterclockwise 30 degrees when the left button is pressed.
+        if button.pressed(button.LEFT) &gt; 0:
+            await motor.run_for_degrees(port.C, 30, COUNTERCLOCKWISE_SPEED)
 
-        # Reverse 8 inches while the marker is lifted.
-        await motor_pair.move_for_degrees(
-            motor_pair.PAIR_1, -EIGHT_INCHES_DEGREES, 0,
-            velocity=DRIVE_SPEED
-        )
+            # Wait for release so holding the button does not repeat the turn.
+            while button.pressed(button.LEFT) &gt; 0:
+                await runloop.sleep_ms(20)
 
-        # Lower the marker for the next section.
-        await motor.run_for_degrees(
-            port.A, -MARKER_LIFT_DEGREES, MARKER_SPEED
-        )
+        # Turn motor C clockwise 30 degrees when the right button is pressed.
+        elif button.pressed(button.RIGHT) &gt; 0:
+            await motor.run_for_degrees(port.C, 30, CLOCKWISE_SPEED)
 
-    # Drive the final 2 inches with the marker down.
-    await motor_pair.move_for_degrees(
-        motor_pair.PAIR_1, TWO_INCHES_DEGREES, 0,
-        velocity=DRIVE_SPEED
-    )
+            # Wait for release so holding the button does not repeat the turn.
+            while button.pressed(button.RIGHT) &gt; 0:
+                await runloop.sleep_ms(20)
 
-    # Unpair the drive motors when the sequence is finished.
-    motor_pair.unpair(motor_pair.PAIR_1)
+        # Pause briefly before checking again.
+        await runloop.sleep_ms(20)
 
-runloop.run(main())
-</code></pre>
+# Start the program.
+runloop.run(main())</code></pre>
+        </div>
+
+        <div class="proj-desc">
+            <h3>Test Videos</h3>
+            <p>Short clips show the five test conditions: right hand, left hand, board upright, board upside down, and board horizontal.</p>
+        </div>
+
+        <div class="proj-video-container">
+            <iframe src="https://www.youtube.com/embed/Mo-BRrXIMpc" title="Astronaut Tools project video" allowfullscreen></iframe>
+        </div>
+
+        <div class="proj-desc">
+            <h3>Results and Reflection</h3>
+            <p>I used LEGO-brick colored fingertips and a color sensor to turn the motor in either direction, since I had few buttons available and small buttons were difficult to press with bulky gloves. A rod rotates beneath the nut to hold it in the socket, preventing it from falling out while I move it.</p>
+            <p>I would also explore making the socket magnetic so it could hold the nut without needing a rod.</p>
+            <p>For a real astronaut, I would add a strap so I would not lose the tool.</p>
         </div>
 
     </div>
