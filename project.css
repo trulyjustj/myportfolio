@@ -11,8 +11,8 @@ body::before {
     content: "";
     position: absolute;
     inset: 0 0 auto;
-    height: 165px;
-    background: var(--color-primary);
+    height: 250px;
+    background: url("./images/portfoliocover.png") center 26% / cover no-repeat;
 }
 
 /* **************************** */
@@ -66,7 +66,7 @@ body::before {
 .proj-container {
     max-width: 1100px;
     position: relative;
-    margin: 180px auto 40px;
+    margin: 270px auto 40px;
     padding: 0 28px 32px;
 }
 
@@ -260,6 +260,11 @@ body::before {
 /* ***************************** */
 
 @media (max-width: 600px) {
+    body::before {
+        background-size: auto 380px;
+        background-position: right 15%;
+    }
+
     .header {
         flex-direction: column;
         gap: 6px;
@@ -276,7 +281,7 @@ body::before {
     }
 
     .proj-container {
-        margin-top: 175px;
+        margin-top: 270px;
         padding: 0 14px 24px;
     }
 

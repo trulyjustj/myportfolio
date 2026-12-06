@@ -66,7 +66,7 @@ body {
     min-height: 0;
     display: flex;
     align-items: center;
-    padding: 14rem 10% 2rem;
+    padding: 22rem 10% 2rem;
     color: var(--color-text-on-dark);
     overflow: visible;
 }
@@ -75,8 +75,8 @@ body {
     content: "";
     position: absolute;
     inset: 0 0 auto;
-    height: 220px;
-    background: var(--color-primary);
+    height: 300px;
+    background: var(--color-primary) url("./images/portfoliocover.png") center 26% / cover no-repeat;
 }
 
 .hero-wave {
@@ -279,7 +279,7 @@ body {
     }
 
     .home {
-        padding: 14rem 6% 1.5rem;
+        padding: 22rem 6% 1.5rem;
     }
 
     .home-content h1 {
